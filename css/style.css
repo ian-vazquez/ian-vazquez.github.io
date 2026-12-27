@@ -65,7 +65,7 @@ figcaption{margin-top:6px;text-wrap:balance;font-size:15px;color:var(--silver)}
 .card{--pad:clamp(24px,2.9vw,44px);--tall:calc(100svh - 2*var(--edge));--cap:0px;position:sticky;top:min(var(--edge),calc(100svh - var(--h,0px) - var(--edge)));min-height:var(--tall);display:grid;grid-template-columns:minmax(0,39fr) minmax(0,61fr);gap:clamp(24px,3vw,48px);padding:var(--pad);background:var(--card);border-radius:14px;overflow:hidden}
 .card::after{content:"";position:absolute;inset:0;background:var(--bg);opacity:var(--dim,0);pointer-events:none}
 .card:has(figcaption){--cap:58px}
-.card.tall{--cap:36px;grid-template-columns:minmax(0,1fr) auto}
+.card.photos{--cap:36px}
 .words{display:flex;flex-direction:column;justify-content:space-between;gap:20px}
 .card h3{font-weight:800;font-size:clamp(38px,min(5.2vw,10.5vh),84px);line-height:1;letter-spacing:-.035em;margin-left:-.04em}
 .what{margin-top:clamp(12px,2.2vh,20px);font-size:clamp(17px,min(1.9vw,3.5vh),30px);line-height:1.35;color:var(--silver);max-width:26em;text-wrap:pretty}
@@ -82,24 +82,71 @@ figcaption{margin-top:6px;text-wrap:balance;font-size:15px;color:var(--silver)}
 .pics source{display:none}
 .pics img{display:block;width:auto;height:auto;max-width:100%;max-height:calc(var(--tall) - 2*var(--pad) - var(--cap));border-radius:8px}
 .pair .pics img{max-width:calc(50% - clamp(12px,1.4vw,20px)/2)}
-.tall .pics img{max-width:44vw}
+/* Photos take exactly the width a pair of phone screenshots would have (their width-to-height ratio is --ratio). */
+.photos .pics{--ratio:.5178}
+.photos .pics img{width:calc((var(--tall) - 2*var(--pad))*var(--ratio));object-fit:cover}
+@media(max-height:700px){.photos .pics{--ratio:.6639}}
+.shots .phone{display:none}
 .shots figcaption{margin-top:12px;line-height:1.4;text-wrap:pretty}
 @media(max-width:900px){
-  .card,.card.tall{display:flex;flex-direction:column;justify-content:space-between}
+  .card{display:flex;flex-direction:column;justify-content:space-between}
   .words{gap:clamp(12px,2vh,20px)}
   .pics{justify-content:center}
-  .pics img,.tall .pics img{max-width:100%;max-height:56svh}
+  .pics img{max-height:56svh}
 }
 @media(max-width:600px){
   .work{padding-inline:12px}
-  .card,.card.tall{--pad:20px;gap:18px}
+  .card{--pad:20px;gap:18px}
+  .shots .phone{display:block}
+  .shots .not-phone{display:none}
   .pics .no-phone img{display:none}
   .pics img,.pair .pics img{width:100%;max-width:100%;max-height:none}
   .pics img.limited{height:max(300px,var(--limit));object-fit:contain;background:var(--bg)}
-  .tall .pics img.limited{object-fit:cover}
+  .photos .pics img.limited{object-fit:cover;object-position:50% 12%}
   .shots figcaption{font-size:14px;margin-top:10px}
 }
 @media(max-height:480px){.card{position:static;min-height:0}}
+
+/* ---------- awards and programs ---------- */
+.plain{padding:clamp(72px,13vh,132px) var(--margin) 0}
+.plain h2{font-weight:800;font-size:clamp(38px,min(5.2vw,10.5vh),84px);line-height:1;letter-spacing:-.035em;margin-left:-.04em}
+.plain ul{list-style:none;padding:0}
+.top-awards{margin-top:clamp(24px,4.5vh,44px)}
+.top-awards li{display:grid;grid-template-columns:minmax(0,46fr) minmax(0,54fr);align-items:baseline;column-gap:32px;padding:clamp(14px,2.5vh,24px) 0;border-top:1px solid #2B3A41}
+.top-awards strong{font-weight:700;font-size:clamp(28px,3.3vw,52px);line-height:1.08;letter-spacing:-.028em}
+.top-awards b{display:block;font-weight:600;font-size:clamp(19px,1.75vw,27px);line-height:1.3;letter-spacing:-.01em}
+.top-awards small{display:block;margin-top:2px;font-size:clamp(16px,1.25vw,19px);line-height:1.4;color:var(--silver)}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px clamp(24px,3vw,48px);border-top:1px solid #2B3A41;padding-top:clamp(18px,3vh,28px)!important}
+.trio strong{display:block;font-weight:600;font-size:clamp(18px,1.45vw,22px);line-height:1.3}
+.trio span{display:block;margin-top:4px;font-size:clamp(16px,1.25vw,19px);line-height:1.4;color:var(--silver);text-wrap:pretty}
+.programs h2{margin-bottom:clamp(24px,4.5vh,44px)}
+
+/* ---------- connect ---------- */
+.connect{padding-bottom:clamp(56px,10vh,110px)}
+.tiles{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:clamp(8px,1.2vw,16px);margin-top:clamp(24px,4.5vh,44px)}
+.tiles button{appearance:none;border:0;font:inherit;text-align:left;display:flex;align-items:flex-end;height:clamp(92px,21vh,190px);padding:clamp(14px,1.8vw,26px);border-radius:14px;background:var(--card);color:var(--silver);font-weight:700;font-size:clamp(20px,2.6vw,38px);line-height:1;letter-spacing:-.02em;cursor:pointer;transition:background-color 180ms ease,color 180ms ease,transform 160ms var(--ease-out)}
+.tiles button:active{transform:scale(.98)}
+.tiles [aria-selected="true"]{background:var(--main);color:#fff}
+@media(hover:hover) and (pointer:fine){.tiles [aria-selected="false"]:hover{color:var(--tint)}}
+.panels{display:grid;margin-top:clamp(28px,5.5vh,56px)}
+.panel{padding-bottom:28px}
+.big{font-weight:800;font-size:min(6.8vw,128px);line-height:1.1;letter-spacing:-.035em;margin-left:-.04em;overflow-wrap:anywhere}
+.panel .links{margin-top:clamp(14px,2.6vh,26px)}
+.panel .links button,.panel .links a{font:inherit;font-weight:600;border:0;cursor:pointer}
+.panel .links>:first-child{padding:11px 20px;border-radius:8px;background:var(--main);color:#fff;text-decoration:none;transition:background-color 150ms ease,transform 160ms var(--ease-out)}
+.panel .links>:first-child:active{transform:scale(.97)}
+@media(hover:hover) and (pointer:fine){.panel .links>:first-child:hover{background:#0B5A5E}}
+/* With the script running, the panels share one spot and trade places. */
+.switching .panel{grid-area:1/1;padding:0;visibility:hidden;opacity:0;transform:translateY(-18px);transition:opacity 130ms ease,transform 180ms ease,visibility 0s 180ms}
+.switching .panel.on{visibility:visible;opacity:1;transform:none;transition:opacity 200ms ease 60ms,transform 260ms var(--ease-out) 30ms,visibility 0s}
+.switching .panel.next{transform:translateY(22px);transition:none}
+@media(prefers-reduced-motion:reduce){.switching .panel,.switching .panel.on,.tiles button{transition:none}}
+@media(max-width:600px){
+  .top-awards li{grid-template-columns:minmax(0,1fr);row-gap:4px;padding:15px 0}
+  .trio{grid-template-columns:minmax(0,1fr);gap:16px}
+  .tiles button{height:104px}
+  .tiles:has(:nth-child(4)){grid-auto-flow:row;grid-template-columns:1fr 1fr}
+}
 
 /* ---------- mouse pointer (js/cursor.js) ---------- */
 .cursor{position:fixed;left:0;top:0;z-index:100;pointer-events:none;visibility:hidden}

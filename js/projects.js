@@ -3,14 +3,25 @@
    result                the large text
    part                  optional: smaller text under the result
    links                 optional: the first one becomes the filled button
-   caption               optional: small text under the image
-   shape                 optional: 'tall' for one upright photo
+   caption               optional: small text under the image; phoneCaption replaces it on phones
+   shape                 optional: 'photos' trims two photos to match the width of the screenshot pairs
    images                file: used on tall screens; short: used when the window is short
                          phone, phoneShort: the same idea on phones
                          hidePhone: true leaves that image out on phones
                          phoneHeight: optional limit on phones, as a percent of the screen height
                          size: [width, height] of "file". alt: describes the picture for screen readers. */
 const PROJECTS = [
+  {
+    title: 'Border wait times',
+    what: 'A pipeline that collects live wait times at four El Paso crossings, and a model that predicts them.',
+    result: 'It has logged more than 23,000 lane readings since August, with no manual work.',
+    links: [{label: 'See the code', url: 'https://github.com/ian-vazquez/border-wait-times'}],
+    caption: 'The line is the average passenger wait at three bridges. About half of all waits fall inside the shaded band.',
+    images: [
+      {file: 'images/border-tall.webp', short: 'images/border-short.webp', phone: 'images/border-phone.webp',
+       size: [2040, 1740], alt: 'Line chart of the average wait by hour, from 18 minutes at 2 am to 61 minutes at 4 pm, with a band showing the middle half of waits'},
+    ],
+  },
   {
     title: 'Paso a Paso',
     what: 'A free scholarship finder for El Paso students, in English and Spanish.',
@@ -24,17 +35,6 @@ const PROJECTS = [
        size: [960, 1854], alt: 'Paso a Paso in English, showing the El Paso Community Foundation Scholarships, due February 15, 2027'},
       {file: 'images/paso-es-tall.webp', short: 'images/paso-es-short.webp', hidePhone: true,
        size: [960, 1854], alt: 'The same scholarship in Spanish'},
-    ],
-  },
-  {
-    title: 'Border wait times',
-    what: 'A pipeline that collects live wait times at four El Paso crossings, and a model that predicts them.',
-    result: 'Average waits drop to about 18 minutes around 2 am and climb to about an hour around 4 pm.',
-    links: [{label: 'See the code', url: 'https://github.com/ian-vazquez/border-wait-times'}],
-    caption: 'The line is the average passenger wait at three bridges. About half of all waits fall inside the shaded band.',
-    images: [
-      {file: 'images/border-tall.webp', short: 'images/border-short.webp', phone: 'images/border-phone.webp',
-       size: [2040, 1740], alt: 'Line chart of the average wait by hour, from 18 minutes at 2 am to 61 minutes at 4 pm, with a band showing the middle half of waits'},
     ],
   },
   {
@@ -52,10 +52,12 @@ const PROJECTS = [
     title: 'Solar charging system',
     what: 'A portable solar charger that switches between panel and battery power. I wrote the control code and my partner built the hardware.',
     result: '1st place at the regional science fair and a special award at state. This year we’re testing cooling and collecting data to predict the best panel angle for each hour.',
-    caption: 'This year’s build, in progress',
-    shape: 'tall',
+    caption: 'This year’s build, in progress: the tilting panel and the pump we plan to use for cooling.',
+    phoneCaption: 'This year’s build, in progress',
+    shape: 'photos',
     images: [
-      {file: 'images/solar.webp', phoneHeight: 45, size: [1522, 2036], alt: 'The back of a solar panel on a wooden frame, tilted by a metal actuator'},
+      {file: 'images/solar-panel.webp', phoneHeight: 45, size: [581, 880], alt: 'The back of a solar panel on a wooden frame, tilted by a metal actuator'},
+      {file: 'images/solar-pump.webp', hidePhone: true, size: [584, 880], alt: 'A black water pump with wires attached'},
     ],
   },
   {
@@ -66,8 +68,8 @@ const PROJECTS = [
     images: [
       {file: 'images/respira-en-tall.webp', short: 'images/respira-en-short.webp', phone: 'images/respira-phone.webp',
        size: [960, 1854], alt: 'Respira EP in English, showing a map of El Paso and Ciudad Juárez'},
-      {file: 'images/respira-es-tall.webp', short: 'images/respira-es-short.webp', hidePhone: true,
-       size: [960, 1854], alt: 'The same map in Spanish'},
+      {file: 'images/respira-conditions-es-tall.webp', short: 'images/respira-conditions-es-short.webp', hidePhone: true,
+       size: [960, 1854], alt: 'The Conditions screen in Spanish, with a NASA satellite air quality reading and waits at the bridges'},
     ],
   },
 ];

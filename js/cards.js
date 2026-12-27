@@ -23,7 +23,8 @@ const card = p => make('article', {className: `card ${p.shape || ''} ${p.images.
       p.links && make('p', {className: 'links'}, ...p.links.map(l => make('a', {href: l.url, textContent: l.label}))))),
   make('figure', {className: 'shots'},
     make('div', {className: 'pics'}, ...p.images.map(picture)),
-    p.caption && make('figcaption', {textContent: p.caption})));
+    p.caption && make('figcaption', {className: p.phoneCaption ? 'not-phone' : '', textContent: p.caption}),
+    p.phoneCaption && make('figcaption', {className: 'phone', textContent: p.phoneCaption})));
 
 const list = document.getElementById('cards'), cards = PROJECTS.map(card);
 list.append(...cards);
