@@ -59,6 +59,36 @@ figcaption{margin-top:6px;text-wrap:balance;font-size:15px;color:var(--silver)}
   .bars .low::after{height:calc((38 - var(--min))/60.9*100%)}
 }
 
+/* ---------- project cards ---------- */
+.work{--edge:clamp(12px,2.4vh,24px);position:relative;padding:var(--edge) var(--margin)}
+.card{--pad:clamp(24px,2.9vw,44px);--tall:calc(100svh - 2*var(--edge));position:sticky;top:var(--edge);height:var(--tall);display:grid;grid-template-columns:minmax(0,39fr) minmax(0,61fr);gap:clamp(24px,3vw,48px);padding:var(--pad);background:var(--card);border-radius:14px;overflow:hidden}
+.words{display:flex;flex-direction:column;justify-content:space-between;gap:20px}
+.card h3{font-weight:800;font-size:clamp(38px,min(5.2vw,10.5vh),84px);line-height:1;letter-spacing:-.035em;margin-left:-.04em}
+.what{margin-top:clamp(12px,2.2vh,20px);font-size:clamp(17px,min(1.9vw,3.5vh),30px);line-height:1.35;color:var(--silver);max-width:26em;text-wrap:pretty}
+.result{font-weight:600;font-size:clamp(20px,min(2.6vw,4.3vh),42px);line-height:1.24;letter-spacing:-.012em;text-wrap:pretty}
+.links{display:flex;flex-wrap:wrap;align-items:center;gap:10px 26px;margin-top:clamp(18px,3.4vh,32px);font-size:16px;font-weight:600}
+.links a{padding-block:11px;color:var(--tint);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;transition:color 150ms ease,background-color 150ms ease,transform 160ms var(--ease-out)}
+.links a:first-child{padding-inline:20px;border-radius:8px;background:var(--main);color:#fff;text-decoration:none}
+.links a:active{transform:scale(.97)}
+@media(hover:hover) and (pointer:fine){.links a:hover{color:var(--ink)}.links a:first-child:hover{background:#0B5A5E}}
+.shots{display:flex;justify-content:flex-end;align-items:center;gap:clamp(12px,1.4vw,20px);min-width:0}
+.shots picture{display:contents}
+.shots source{display:none}
+.shots img{display:block;width:auto;height:auto;max-width:calc(50% - clamp(12px,1.4vw,20px)/2);max-height:calc(var(--tall) - 2*var(--pad));border-radius:8px}
+@media(max-width:900px){
+  .card{height:auto;min-height:var(--tall);display:flex;flex-direction:column;justify-content:space-between}
+  .words{gap:clamp(12px,2vh,20px)}
+  .shots{justify-content:center}
+  .shots img{max-height:56svh}
+}
+@media(max-width:600px){
+  .work{padding-inline:12px}
+  .card{--pad:20px;gap:18px}
+  .shots .no-phone img{display:none}
+  .shots img{width:100%;max-width:100%;max-height:none}
+}
+@media(max-height:480px){.card{position:static;height:auto}}
+
 /* ---------- mouse pointer (js/cursor.js) ---------- */
 .cursor{position:fixed;left:0;top:0;z-index:100;pointer-events:none;visibility:hidden}
 .has-cursor .cursor{visibility:visible}
@@ -66,6 +96,7 @@ figcaption{margin-top:6px;text-wrap:balance;font-size:15px;color:var(--silver)}
 .selectable{cursor:text;user-select:text;-webkit-user-select:text}
 /* The hard dark edge keeps it visible on light images. */
 .cursor i{position:absolute;width:var(--dot);height:var(--dot);border-radius:50%;border:2px solid var(--ink);background:var(--ink);box-shadow:0 0 0 1.5px var(--bg);transform:translate(-50%,-50%);transition:width 170ms var(--ease-out),height 170ms var(--ease-out),background-color 120ms ease,border-color 120ms ease,transform 120ms var(--ease-out)}
+.cursor.teal i{box-shadow:0 0 0 1px var(--tint),0 0 0 2.5px var(--bg)}
 .cursor.ring i{width:28px;height:28px;border-color:var(--tint);background:transparent;box-shadow:0 0 0 1.5px var(--bg),inset 0 0 0 1.5px var(--bg)}
 .cursor.down i{transform:translate(-50%,-50%) scale(.8)}
 @media(prefers-reduced-motion:reduce){.cursor i{transition:none}}

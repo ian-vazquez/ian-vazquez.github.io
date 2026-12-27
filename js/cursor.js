@@ -1,6 +1,7 @@
-/* ---------- change these two ---------- */
+/* ---------- change these three ---------- */
 const DOT_SIZE = 6;    // width of the dot, in pixels
 const LAG_MS = 120;    // how long the dot takes to catch up with the mouse, in milliseconds. 0 turns the lag off.
+const TEAL_OUTLINE = false;   // true: thin teal line around the dot. false: the original plain dot.
 
 /* The mouse pointer as one particle: a small dot that opens into a ring over anything clickable.
    The dot trails the mouse slightly. Over anything clickable it locks onto the mouse, and clicks always use the real mouse.
@@ -12,6 +13,7 @@ const CLICKABLE = 'a[href], button, summary, label, [role="button"], [role="tab"
 const LOCK_MS = 45;                          // how quickly leftover lag closes on reaching a link
 const root = document.documentElement, el = document.createElement('div');
 el.className = 'cursor'; el.setAttribute('aria-hidden', 'true'); el.append(document.createElement('i'));
+el.classList.toggle('teal', TEAL_OUTLINE);
 el.style.setProperty('--dot', DOT_SIZE + 'px');
 document.body.append(el);
 

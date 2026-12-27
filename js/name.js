@@ -9,6 +9,7 @@ const COUNT = {wide: 42000, phone: 28000};
 const SPRING = 42, DAMPING = 13.5;           // damping above 2*sqrt(SPRING) means no bounce
 const PUSH = 46, FAST_PUSH = 34000, FAST_DRAG = 15000; // gentle push (times reach); the other two only build with speed
 const MAX_SPEED = 3200;
+const CHART_SCATTER = .65;                    // size of the scatter over the chart, compared with over the name
 const TRIP = .72;                            // share of the pinned scroll spent travelling; the rest holds the chart
 const SPREAD = .8;                           // how staggered the departures are
 
@@ -198,13 +199,15 @@ function step(dt, share) {                          // returns how unsettled thi
   const s = 1 - Math.exp(-30 * dt);
   cur.vx += ((cur.x - ox) / dt - cur.vx) * s; cur.vy += ((cur.y - oy) / dt - cur.vy) * s;
   cur.power += ((aim.on ? 1 : 0) - cur.power) * (1 - Math.exp(-9 * dt));
+  // Full size over the name, easing down to CHART_SCATTER as the chart forms.
+  const size = 1 + (CHART_SCATTER - 1) * p * p * (3 - 2 * p), near = reach * size;
   const raw = Math.hypot(cur.vx, cur.vy), speed = Math.min(raw, MAX_SPEED);
-  const fast = (speed / MAX_SPEED) ** 2, even = 1 - Math.min(1, fast * 6), push = (PUSH * reach + FAST_PUSH * fast) * cur.power;
-  const pull = raw ? FAST_DRAG * fast * cur.power / raw : 0, dx = cur.vx * pull, dy = cur.vy * pull;
-  const R = reach * (1 + speed / MAX_SPEED * .35), R2 = R * R, hit = cur.power > .004;
+  const fast = (speed / MAX_SPEED) ** 2, even = 1 - Math.min(1, fast * 6), push = (PUSH * near + FAST_PUSH * size * fast) * cur.power;
+  const pull = raw ? FAST_DRAG * size * fast * cur.power / raw : 0, dx = cur.vx * pull, dy = cur.vy * pull;
+  const R = near * (1 + speed / MAX_SPEED * .35), R2 = R * R, hit = cur.power > .004;
   // Distance is measured from each particle's resting place, so a slow cursor can't shove a pile ahead of it, and
   // from the whole path the cursor just covered, so a fast swipe leaves no gaps.
-  const soft = (reach * (.08 + .5 * Math.sqrt(fast))) ** 2, spray = FAST_PUSH * .8 * fast * cur.power;
+  const soft = (near * (.08 + .5 * Math.sqrt(fast))) ** 2, spray = FAST_PUSH * size * .8 * fast * cur.power;
   const sx = cur.x - ox, sy = cur.y - oy, len = sx * sx + sy * sy || 1;
   let most = 0, quick = 0;
   for (let i = 0, j = 0; i < n; i++, j += 2) {
