@@ -153,6 +153,11 @@ figcaption{margin-top:6px;text-wrap:balance;font-size:15px;color:var(--silver)}
   .tiles:has(:nth-child(4)){grid-auto-flow:row;grid-template-columns:1fr 1fr}
 }
 
+/* ---------- footer ---------- */
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;margin-inline:var(--margin);padding:18px 0 24px;border-top:1px solid #2B3A41;font-size:15px;color:var(--silver)}
+/* js/page.js moves focus to a heading after a menu trip. It isn't a control, so it needs no outline. */
+[tabindex="-1"]:is(h1,h2):focus{outline:none}
+
 /* ---------- 404 page ---------- */
 .lost{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:80px var(--margin)}
 .lost h1{font-weight:800;font-size:clamp(44px,9vw,150px);line-height:1;letter-spacing:-.035em;margin-left:-.04em}
