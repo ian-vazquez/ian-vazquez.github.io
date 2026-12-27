@@ -9,11 +9,14 @@ const SHRINK = .06, DIM = .55;               // how much a fully covered card sh
 function picture(img) {
   const pic = make('img', {loading: 'lazy', decoding: 'async', alt: img.alt, width: img.size[0], height: img.size[1], src: img.file});
   if (img.phoneHeight) { pic.classList.add('limited'); pic.style.setProperty('--limit', img.phoneHeight + 'svh') }
-  const source = (media, srcset) => srcset && make('source', {media, srcset});
+  // The sizes let the browser save the right space before an image arrives.
+  const source = (media, srcset, size) => srcset && make('source', {media, srcset, width: size[0], height: size[1]});
   return make('picture', {className: img.hidePhone ? 'no-phone' : ''},
-    source(PHONE_SHORT, img.phoneShort), source(PHONE, img.phone), img.short && source(`(min-width: 601px) and ${SHORT}`, img.short),
+    source(PHONE_SHORT, img.phoneShort, img.phoneShortSize), source(PHONE, img.phone, img.phoneSize), source(`(min-width: 601px) and ${SHORT}`, img.short, img.shortSize),
     pic);
 }
+// The first image's width-to-height ratio; css/style.css uses it to size the images and the caption together.
+const ratios = ({size: [w, h], shortSize: [sw, sh] = [w, h]}) => `--ratio-tall:${(w / h).toFixed(4)};--ratio-short:${(sw / sh).toFixed(4)}`;
 const card = p => make('article', {className: `card ${p.shape || ''} ${p.images.length > 1 ? 'pair' : 'one'}`},
   make('div', {className: 'words'},
     make('div', {}, make('h3', {textContent: p.title}), make('p', {className: 'what', textContent: p.what})),
@@ -21,7 +24,7 @@ const card = p => make('article', {className: `card ${p.shape || ''} ${p.images.
       make('p', {className: 'result', textContent: p.result}),
       p.part && make('p', {className: 'part', textContent: p.part}),
       p.links && make('p', {className: 'links'}, ...p.links.map(l => make('a', {href: l.url, textContent: l.label}))))),
-  make('figure', {className: 'shots'},
+  make('figure', {className: 'shots', style: ratios(p.images[0])},
     make('div', {className: 'pics'}, ...p.images.map(picture)),
     p.caption && make('figcaption', {className: p.phoneCaption ? 'not-phone' : '', textContent: p.caption}),
     p.phoneCaption && make('figcaption', {className: 'phone', textContent: p.phoneCaption})));

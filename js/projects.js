@@ -4,12 +4,14 @@
    part                  optional: smaller text under the result
    links                 optional: the first one becomes the filled button
    caption               optional: small text under the image; phoneCaption replaces it on phones
-   shape                 optional: 'photos' trims two photos to match the width of the screenshot pairs
+   shape                 optional: 'photos' trims two photos to match the width of the screenshot pairs;
+                         'figure' keeps the image as large as possible in short windows
    images                file: used on tall screens; short: used when the window is short
                          phone, phoneShort: the same idea on phones
                          hidePhone: true leaves that image out on phones
                          phoneHeight: optional limit on phones, as a percent of the screen height
-                         size: [width, height] of "file". alt: describes the picture for screen readers. */
+                         size: [width, height] of "file"; shortSize, phoneSize, phoneShortSize: the same for the others.
+                         alt: describes the picture for screen readers. */
 const PROJECTS = [
   {
     title: 'Border wait times',
@@ -19,7 +21,7 @@ const PROJECTS = [
     caption: 'The line is the average passenger wait at three bridges. About half of all waits fall inside the shaded band.',
     images: [
       {file: 'images/border-tall.webp', short: 'images/border-short.webp', phone: 'images/border-phone.webp',
-       size: [2040, 1740], alt: 'Line chart of the average wait by hour, from 18 minutes at 2 am to 61 minutes at 4 pm, with a band showing the middle half of waits'},
+       size: [2040, 1740], shortSize: [2040, 1320], phoneSize: [978, 990], alt: 'Line chart of the average wait by hour, from 18 minutes at 2 am to 61 minutes at 4 pm, with a band showing the middle half of waits'},
     ],
   },
   {
@@ -32,9 +34,9 @@ const PROJECTS = [
     ],
     images: [
       {file: 'images/paso-en-tall.webp', short: 'images/paso-en-short.webp', phone: 'images/paso-en-phone.webp', phoneShort: 'images/paso-en-phone-short.webp',
-       size: [960, 1854], alt: 'Paso a Paso in English, showing the El Paso Community Foundation Scholarships, due February 15, 2027'},
+       size: [960, 1854], shortSize: [960, 1446], phoneSize: [1170, 1491], phoneShortSize: [1170, 861], alt: 'Paso a Paso in English, showing the El Paso Community Foundation Scholarships, due February 15, 2027'},
       {file: 'images/paso-es-tall.webp', short: 'images/paso-es-short.webp', hidePhone: true,
-       size: [960, 1854], alt: 'The same scholarship in Spanish'},
+       size: [960, 1854], shortSize: [960, 1446], alt: 'The same scholarship in Spanish'},
     ],
   },
   {
@@ -42,10 +44,12 @@ const PROJECTS = [
     what: 'A MITES team project at MIT that recognizes hand gestures from event-camera data, modeled on how people see.',
     result: 'Won Best Project. Our spiking network reached 73% accuracy, compared with 92% for a standard network.',
     part: 'I prepared the data, interpreted the results and led the documentation.',
+    links: [{label: 'Colab Notebook', url: 'https://colab.research.google.com/drive/1TtkHtL5EoUeeF3gz0KpZsqfstx0UdJoa'}],
+    shape: 'figure',
     caption: 'Each row is one gesture, tested 24 times. Brighter squares on the diagonal mean more correct answers.',
     images: [
-      {file: 'images/snn.webp', phone: 'images/snn-phone.webp', phoneHeight: 38,
-       size: [2872, 1688], alt: 'Two grids of predicted against actual gestures. The standard network got 242 of 264 correct and the spiking network got 193 of 264.'},
+      {file: 'images/snn.webp', phone: 'images/snn-phone.webp', phoneHeight: 37,
+       size: [2872, 1688], phoneSize: [1460, 1688], alt: 'Two grids of predicted against actual gestures. The standard network got 242 of 264 correct and the spiking network got 193 of 264.'},
     ],
   },
   {
@@ -67,9 +71,9 @@ const PROJECTS = [
     links: [{label: 'Visit respira-ep.web.app', url: 'https://respira-ep.web.app'}],
     images: [
       {file: 'images/respira-en-tall.webp', short: 'images/respira-en-short.webp', phone: 'images/respira-phone.webp',
-       size: [960, 1854], alt: 'Respira EP in English, showing a map of El Paso and Ciudad Juárez'},
+       size: [960, 1854], shortSize: [960, 1446], phoneSize: [1170, 1680], alt: 'Respira EP in English, showing a map of El Paso and Ciudad Juárez'},
       {file: 'images/respira-conditions-es-tall.webp', short: 'images/respira-conditions-es-short.webp', hidePhone: true,
-       size: [960, 1854], alt: 'The Conditions screen in Spanish, with a NASA satellite air quality reading and waits at the bridges'},
+       size: [960, 1854], shortSize: [960, 1446], alt: 'The Conditions screen in Spanish, with a NASA satellite air quality reading and waits at the bridges'},
     ],
   },
 ];

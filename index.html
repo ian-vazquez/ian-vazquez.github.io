@@ -5,6 +5,21 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0A1216">
 <title>Ian Vazquez</title>
+<meta name="description" content="I’m Ian, a high school senior in El Paso, learning to code by building for my own city.">
+<!-- Custom domain: change the address in the next three lines. -->
+<link rel="canonical" href="https://ian-vazquez.github.io/">
+<meta property="og:url" content="https://ian-vazquez.github.io/">
+<meta property="og:image" content="https://ian-vazquez.github.io/images/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ian Vazquez, in large white letters made of small particles">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ian Vazquez">
+<meta property="og:description" content="I’m Ian, a high school senior in El Paso, learning to code by building for my own city.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="images/touch-icon.png">
 <link rel="preload" href="fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
 </head>
@@ -21,7 +36,7 @@
         <p class="line">I’m a high school senior in El Paso, learning to code by building for my own city.</p>
         <figure>
           <!-- One bar per hour, midnight to 11 pm. --min is the average wait in minutes. -->
-          <ol class="bars">
+          <ol class="bars" role="list" aria-label="Average wait by hour. Lowest: 18 minutes at 2 am. Highest: 61 minutes at 4 pm.">
             <li style="--min:33.2"><span class="sr">12 am: 33 min</span><i></i></li>
             <li style="--min:28.4"><span class="sr">1 am: 28 min</span><i></i></li>
             <li class="low" style="--min:18.3"><b><strong>18 min</strong> <span>at 2 am</span></b><i></i></li>
@@ -61,22 +76,22 @@
 
   <section class="plain" id="awards">
     <h2>Awards</h2>
-    <ul class="top-awards">
-      <li><strong>Salutatorian</strong> <div><b>2nd of 691</b><small>Eastlake High School</small></div></li>
+    <ul class="top-awards" role="list">
       <li><strong>BEST Robotics</strong> <div><b>1st Place Overall and Best Software Design</b><small>Eastern New Mexico Hub, 2026</small></div></li>
-      <li><strong>Regional Science Fair</strong> <div><b>1st Place</b><small>And a special award at the Texas state fair</small></div></li>
-      <li><strong>MITES</strong> <div><b>Best Project</b><small>Brains, Bytes, and Bridges, 2026</small></div></li>
+      <li><strong>Regional Science Fair</strong> <div><b>1st Place</b><small>And a special award at the Texas Science and Engineering Fair</small></div></li>
+      <li><strong>MITES at MIT</strong> <div><b>Best Project</b><small>Brains, Bytes, and Bridges, 2026</small></div></li>
+      <li><strong>NCWIT Aspirations in Computing</strong> <div><b>National Honorable Mention</b><small>High School Award, 2027</small></div></li>
     </ul>
-    <ul class="trio">
+    <ul class="trio" role="list">
+      <li><strong>Salutatorian</strong><span>2nd of 691, Eastlake High School</span></li>
       <li><strong>TSA UAV Drone</strong><span>1st Place at Regionals, State Finalist, 2026</span></li>
-      <li><strong>NCWIT Aspirations in Computing</strong><span>National Honorable Mention, 2027</span></li>
       <li><strong>National Merit</strong><span>Commended Student</span></li>
     </ul>
   </section>
 
   <section class="plain programs" id="programs">
     <h2>Programs and Experience</h2>
-    <ul class="trio">
+    <ul class="trio" role="list">
       <li><strong>MITES Semester, MIT</strong><span>About 300 selected from 4,000 applicants, 2026</span></li>
       <li><strong>Dartmouth Bound</strong><span>Selective summer program run by Dartmouth Admissions, about 150 students chosen</span></li>
       <li><strong>Korah Code intern, Korah AI</strong><span>Winter 2026 to now</span></li>
