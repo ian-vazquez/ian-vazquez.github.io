@@ -14,11 +14,48 @@
   <nav aria-label="Main"><a href="#work">Work</a><a href="#awards">Awards</a><a href="#connect">Connect</a></nav>
 </header>
 <main>
-  <section class="hero" id="top">
-    <h1 class="name" id="name"><span>I’m</span> <span>Ian</span></h1>
-    <canvas id="particles" aria-hidden="true"></canvas>
+  <section class="story" id="top">
+    <div class="stage">
+      <div class="hero"><h1 class="name" id="name"><span>I’m</span> <span>Ian</span></h1></div>
+      <div class="about" id="about">
+        <p class="line">I’m a high school senior in El Paso, learning to code by building for my own city.</p>
+        <figure>
+          <!-- One bar per hour, midnight to 11 pm. --min is the average wait in minutes. -->
+          <ol class="bars">
+            <li style="--min:33.2"><span class="sr">12 am: 33 min</span><i></i></li>
+            <li style="--min:28.4"><span class="sr">1 am: 28 min</span><i></i></li>
+            <li class="low" style="--min:18.3"><b><strong>18 min</strong> <span>at 2 am</span></b><i></i></li>
+            <li style="--min:18.7"><span class="sr">3 am: 19 min</span><i></i></li>
+            <li style="--min:18.7"><span class="sr">4 am: 19 min</span><i></i></li>
+            <li style="--min:37.3"><span class="sr">5 am: 37 min</span><i></i></li>
+            <li style="--min:42.0"><span class="sr">6 am: 42 min</span><i></i></li>
+            <li style="--min:44.9"><span class="sr">7 am: 45 min</span><i></i></li>
+            <li style="--min:49.4"><span class="sr">8 am: 49 min</span><i></i></li>
+            <li style="--min:52.2"><span class="sr">9 am: 52 min</span><i></i></li>
+            <li style="--min:54.5"><span class="sr">10 am: 55 min</span><i></i></li>
+            <li style="--min:53.8"><span class="sr">11 am: 54 min</span><i></i></li>
+            <li style="--min:54.7"><span class="sr">12 pm: 55 min</span><i></i></li>
+            <li style="--min:55.6"><span class="sr">1 pm: 56 min</span><i></i></li>
+            <li style="--min:56.4"><span class="sr">2 pm: 56 min</span><i></i></li>
+            <li style="--min:56.5"><span class="sr">3 pm: 57 min</span><i></i></li>
+            <li class="high" style="--min:60.9"><b><strong>61 min</strong> <span>at 4 pm</span></b><i></i></li>
+            <li style="--min:55.1"><span class="sr">5 pm: 55 min</span><i></i></li>
+            <li style="--min:55.7"><span class="sr">6 pm: 56 min</span><i></i></li>
+            <li style="--min:57.2"><span class="sr">7 pm: 57 min</span><i></i></li>
+            <li style="--min:47.4"><span class="sr">8 pm: 47 min</span><i></i></li>
+            <li style="--min:50.3"><span class="sr">9 pm: 50 min</span><i></i></li>
+            <li style="--min:44.8"><span class="sr">10 pm: 45 min</span><i></i></li>
+            <li style="--min:42.1"><span class="sr">11 pm: 42 min</span><i></i></li>
+          </ol>
+          <div class="hours" aria-hidden="true"><span>Midnight</span><span>6 am</span><span>Noon</span><span>6 pm</span></div>
+          <figcaption>Average passenger wait at three El Paso bridges, by hour</figcaption>
+        </figure>
+      </div>
+      <canvas id="particles" aria-hidden="true"></canvas>
+    </div>
   </section>
 </main>
+<script src="js/cursor.js" defer></script>
 <script src="js/name.js" defer></script>
 </body>
 </html>
