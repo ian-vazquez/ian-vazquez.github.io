@@ -1,18 +1,19 @@
 /* Builds the project cards from js/projects.js, then stacks them as you scroll.
    CSS pins each card near the top of the screen, so the next one slides over it.
-   This script only shrinks and dims the card being covered. */
+   This script only shrinks and dims the card being covered, and on phones fades it out. */
 (() => {
 const make = (tag, props = {}, ...kids) => { const el = Object.assign(document.createElement(tag), props); el.append(...kids.filter(Boolean)); return el };
-const PHONE = '(max-width: 600px)', SHORT = '(max-height: 700px)', PHONE_SHORT = '(max-width: 600px) and (max-height: 780px)';
+const PHONE = '(max-width: 600px)', SHORT = '(max-height: 700px)', PHONE_TALL = '(max-width: 600px) and (min-height: 760px)';
 const SHRINK = .06, DIM = .55;               // how much a fully covered card shrinks and darkens
 
 function picture(img) {
   const pic = make('img', {loading: 'lazy', decoding: 'async', alt: img.alt, width: img.size[0], height: img.size[1], src: img.file});
   if (img.phoneHeight) { pic.classList.add('limited'); pic.style.setProperty('--limit', img.phoneHeight + 'svh') }
+  if (img.phoneTall) pic.classList.add('fill');
   // The sizes let the browser save the right space before an image arrives.
   const source = (media, srcset, size) => srcset && make('source', {media, srcset, width: size[0], height: size[1]});
   return make('picture', {className: img.hidePhone ? 'no-phone' : ''},
-    source(PHONE_SHORT, img.phoneShort, img.phoneShortSize), source(PHONE, img.phone, img.phoneSize), source(`(min-width: 601px) and ${SHORT}`, img.short, img.shortSize),
+    source(PHONE_TALL, img.phoneTall, img.phoneTallSize), source(PHONE, img.phone, img.phoneSize), source(`(min-width: 601px) and ${SHORT}`, img.short, img.shortSize),
     pic);
 }
 // The first image's width-to-height ratio; css/style.css uses it to size the images and the caption together.
@@ -33,7 +34,7 @@ const list = document.getElementById('cards'), cards = PROJECTS.map(card);
 list.append(...cards);
 
 /* ---------- stacking ---------- */
-const still = matchMedia('(prefers-reduced-motion: reduce)');
+const still = matchMedia('(prefers-reduced-motion: reduce)'), phone = matchMedia(PHONE);
 let queued = false;
 function stack() {
   queued = false;
@@ -41,7 +42,9 @@ function stack() {
   cards.forEach((c, i) => {
     if (i === cards.length - 1) return;
     const pinned = parseFloat(getComputedStyle(cards[i + 1]).top) || 0;
-    const covered = still.matches ? 0 : Math.min(1, Math.max(0, (screen - tops[i + 1]) / (screen - pinned)));
+    const over = Math.min(1, Math.max(0, (screen - tops[i + 1]) / (screen - pinned))), covered = still.matches ? 0 : over;
+    // On phones a covered card also fades away, so its title never peeks out above the next one.
+    c.style.opacity = phone.matches && over > .3 ? Math.max(0, 1 - (over - .3) / .6).toFixed(3) : '';
     c.style.setProperty('--dim', (covered * DIM).toFixed(3));
     c.style.transform = covered ? `scale(${(1 - covered * SHRINK).toFixed(4)})` : '';
   });
@@ -51,7 +54,7 @@ const queue = () => { if (!queued) { queued = true; requestAnimationFrame(stack)
 new ResizeObserver(() => { for (const c of cards) c.style.setProperty('--h', c.offsetHeight + 'px'); queue() }).observe(list);
 addEventListener('scroll', queue, {passive: true});
 addEventListener('resize', queue);
-still.addEventListener('change', queue);
+still.addEventListener('change', queue); phone.addEventListener('change', queue);
 
 // Tabbing to a link on a covered card brings that card back into view.
 list.addEventListener('focusin', e => {

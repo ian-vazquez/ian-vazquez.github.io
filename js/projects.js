@@ -7,10 +7,10 @@
    shape                 optional: 'photos' trims two photos to match the width of the screenshot pairs;
                          'figure' keeps the image as large as possible in short windows
    images                file: used on tall screens; short: used when the window is short
-                         phone, phoneShort: the same idea on phones
+                         phone: used on phones; phoneTall: used on tall phones, where the picture fills the space left
                          hidePhone: true leaves that image out on phones
                          phoneHeight: optional limit on phones, as a percent of the screen height
-                         size: [width, height] of "file"; shortSize, phoneSize, phoneShortSize: the same for the others.
+                         size: [width, height] of "file"; shortSize, phoneSize, phoneTallSize: the same for the others.
                          alt: describes the picture for screen readers. */
 const PROJECTS = [
   {
@@ -33,8 +33,8 @@ const PROJECTS = [
       {label: 'See the code', url: 'https://github.com/ian-vazquez/Paso-a-Paso'},
     ],
     images: [
-      {file: 'images/paso-en-tall.webp', short: 'images/paso-en-short.webp', phone: 'images/paso-en-phone.webp', phoneShort: 'images/paso-en-phone-short.webp',
-       size: [960, 1854], shortSize: [960, 1446], phoneSize: [1170, 1491], phoneShortSize: [1170, 861], alt: 'Paso a Paso in English, showing the El Paso Community Foundation Scholarships, due February 15, 2027'},
+      {file: 'images/paso-en-tall.webp', short: 'images/paso-en-short.webp', phone: 'images/paso-en-phone.webp', phoneTall: 'images/paso-en-tall.webp',
+       size: [960, 1854], shortSize: [960, 1446], phoneSize: [1170, 1491], phoneTallSize: [960, 1854], alt: 'Paso a Paso in English, showing the El Paso Community Foundation Scholarships, due February 15, 2027'},
       {file: 'images/paso-es-tall.webp', short: 'images/paso-es-short.webp', hidePhone: true,
        size: [960, 1854], shortSize: [960, 1446], alt: 'The same scholarship in Spanish'},
     ],
