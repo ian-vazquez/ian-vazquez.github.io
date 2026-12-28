@@ -21,7 +21,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="images/touch-icon.png">
 <link rel="preload" href="fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v=2">
 <script>
 // Should this visit start with "Hi!"? Only the first time, at the top of the page. Add ?intro to the address to replay it.
 {
@@ -29,9 +29,10 @@
   let seen = performance.getEntriesByType('navigation')[0]?.type !== 'navigate' || location.hash;
   try { seen ||= sessionStorage.getItem('said-hi') } catch {}
   if ((replay || !seen) && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    root.classList.add('intro'); window.introAsked = performance.now();
+    root.classList.add('intro', 'greeting'); window.introAsked = performance.now();   // greeting: no scrolling yet
+    window.introGuard = setTimeout(() => root.classList.remove('greeting'), 2500);     // never leave the page stuck
     // If js/name.js can't load or breaks, go straight to the plain name.
-    addEventListener('error', e => { if ((e.target.src || e.filename || '').includes('js/name.js')) root.classList.remove('intro', 'moving') }, true);
+    addEventListener('error', e => { if ((e.target.src || e.filename || '').includes('js/name.js')) root.classList.remove('intro', 'greeting', 'moving') }, true);
   }
 }
 </script>
@@ -139,8 +140,8 @@
 <script src="js/projects.js" defer></script>
 <script src="js/cards.js" defer></script>
 <script src="js/connect.js" defer></script>
-<script src="js/page.js" defer></script>
+<script src="js/page.js?v=2" defer></script>
 <script src="js/cursor.js" defer></script>
-<script src="js/name.js" defer></script>
+<script src="js/name.js?v=2" defer></script>
 </body>
 </html>

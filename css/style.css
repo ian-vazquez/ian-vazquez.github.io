@@ -13,7 +13,16 @@ body{color:var(--ink);font:500 17px/1.5 "Hanken Grotesk",sans-serif;-webkit-font
 a{color:inherit;text-decoration:none}
 :focus-visible{outline:2px solid var(--tint);outline-offset:4px;border-radius:3px}
 
-.top{position:absolute;inset:0 0 auto;z-index:2;display:flex;justify-content:space-between;align-items:center;height:64px;padding-inline:var(--margin);font-size:15px;color:var(--silver)}
+/* The menu bar. At the very top it sits --drop lower, on the open page. js/page.js adds .bar, which pins it to the screen,
+   then .scrolled (solid, with a line under it) and .away (slid out of view). Without the script it stays at the top. */
+.top{--drop:8px;position:absolute;inset:0 0 auto;z-index:50;display:flex;justify-content:space-between;align-items:center;height:48px;transform:translateY(var(--drop));white-space:nowrap;padding-inline:var(--margin);font-size:15px;color:var(--silver)}
+.top::after{content:"";position:absolute;inset:auto 0 0;height:1px;background:#2B3A41;opacity:0}
+.top.bar{position:fixed;transition:transform 200ms var(--ease-out)}
+.top.scrolled{background:var(--bg);transform:none}
+.top.scrolled::after{opacity:1}
+.top.away{transform:translateY(-101%)}
+@media(max-width:600px){.top{--drop:10px;height:44px}}
+@media(prefers-reduced-motion:reduce){.top.bar{transition:none}}
 .top a{display:inline-block;padding-block:11px;transition:color 150ms ease,transform 160ms var(--ease-out)}
 .top>a{color:var(--ink);font-weight:600}
 .top nav{display:flex;gap:clamp(16px,2vw,28px)}
@@ -47,6 +56,8 @@ figcaption{margin-top:6px;text-wrap:balance;font-size:15px;color:var(--silver)}
 
 /* First visit: hide the plain heading until the particles are ready. It comes back by itself if they never are. */
 .intro .name{color:transparent;animation:name-back 0s 2.5s forwards}
+/* The page holds still until "Hi!" has become the name. The gutter keeps the layout from shifting where scroll bars take up room. */
+.greeting{overflow:hidden;scrollbar-gutter:stable}
 @keyframes name-back{to{color:var(--ink)}}
 .moving .story{height:240vh;height:240svh}
 .moving .stage{position:sticky;top:0;height:100vh;height:100svh;min-height:420px;overflow:hidden}

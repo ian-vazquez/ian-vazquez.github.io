@@ -24,8 +24,9 @@ const story = hero.parentElement, about = document.getElementById('about'), root
 const bars = [...about.querySelectorAll('.bars li')], LOW = bars.findIndex(b => b.className === 'low');
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 const showName = () => root.classList.remove('intro');   // index.html hides the heading while "Hi!" is on its way
+const unlock = () => root.classList.remove('greeting');   // scrolling waits until the intro is over
 const gl = canvas.getContext('webgl2', {alpha: true, antialias: false, powerPreference: 'high-performance'});
-if (!gl) return showName();                  // the plain heading and chart stay visible
+if (!gl) return unlock(), showName();                // the plain heading and chart stay visible
 
 let n = 0, W = 0, H = 0, dpr = 1, reach = 90;
 let home, goal, delay, base, pos, vel, mass, swirl, stray;
@@ -69,7 +70,7 @@ void main(){
   gl_FragColor = vec4(color * a, a);
 }`));
 gl.linkProgram(prog);
-if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return console.warn(gl.getProgramInfoLog(prog));
+if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return unlock(), showName(), console.warn(gl.getProgramInfoLog(prog));
 gl.useProgram(prog);
 const U = {}, buffers = {};
 for (const k of ['size', 'dpr', 'p', 'barRadius', 'rects', 'ink', 'silver', 'tint', 'area', 'turn', 'glow', 'letters', 'hello', 'helloArea']) U[k] = gl.getUniformLocation(prog, k);
@@ -235,15 +236,18 @@ function greet(frame0, gap) {
   gl.activeTexture(gl.TEXTURE1); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, pic.canvas); gl.activeTexture(gl.TEXTURE0);
   gl.uniform4f(U.helloArea, Math.round(pic.x0 * dpr), canvas.height - Math.round(pic.y0 * dpr) - h, w, h);
 }
-const SKIPS = {pointerdown: e => e.pointerType === 'mouse', click: () => true, keydown: () => true, scroll: () => scrollY > 1};
+// Clicks, taps and keys hurry it along. Keys that would scroll do nothing, because scrolling is off until it ends.
+const SCROLL_KEYS = [' ', 'ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End'];
+const SKIPS = {pointerdown: e => e.pointerType === 'mouse', click: () => true, keydown: e => !SCROLL_KEYS.includes(e.key), scroll: () => scrollY > 1};
 const skip = e => { if (intro && SKIPS[e.type](e)) intro.skipped = true };
 function openIntro() {
+  clearTimeout(window.introGuard);           // from here closeIntro() turns scrolling back on
   intro = {clock: 0, turn: 0, rate: 1, skipped: false};
   try { sessionStorage.setItem('said-hi', '1') } catch {}
   for (const type in SKIPS) addEventListener(type, skip, {capture: true, passive: true});
 }
 function closeIntro() {
-  intro = null; placed = -1;
+  intro = null; placed = -1; unlock();
   for (const type in SKIPS) removeEventListener(type, skip, true);
 }
 function runIntro(ms) {
@@ -370,7 +374,7 @@ function mode() {                            // reduced motion gets the two plai
 }
 const start = () => {
   // index.html decides whether this visit gets the intro. A very slow load has already shown the name, so leave it.
-  if (root.classList.contains('intro') && !still.matches && performance.now() - window.introAsked < 2400 && target() === 0) openIntro();
+  if (root.classList.contains('intro') && !still.matches && performance.now() - window.introAsked < 2400 && target() === 0) openIntro(); else unlock();
   mode(); if (intro) wake();
   let t, w = innerWidth, h = hero.clientHeight;
   new ResizeObserver(() => { if (innerWidth === w && hero.clientHeight === h) return; w = innerWidth; h = hero.clientHeight; clearTimeout(t); t = setTimeout(() => { if (n) build() }, intro ? 0 : 120) }).observe(hero) };
